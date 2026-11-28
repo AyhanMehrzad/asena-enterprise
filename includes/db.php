@@ -41,6 +41,9 @@ if (php_sapi_name() !== 'cli' && session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+// Load Environment Configuration first so .env / cloud container DB vars take precedence over cPanel fallbacks
+require_once __DIR__ . '/Env.php';
+
 // Master configuration file in root (if exists)
 foreach ([__DIR__ . '/../config.php', __DIR__ . '/../../config.php'] as $cfg) {
     if (file_exists($cfg)) {
@@ -49,8 +52,6 @@ foreach ([__DIR__ . '/../config.php', __DIR__ . '/../../config.php'] as $cfg) {
     }
 }
 
-// Load Environment Configuration
-require_once __DIR__ . '/Env.php';
 require_once __DIR__ . '/IntlDateFormatterFallback.php';
 
 // If PDO instance is already provided (e.g. in unit tests or CLI harness), reuse it
@@ -59,9 +60,11 @@ if (isset($pdo) && $pdo instanceof PDO) {
 }
 
 $host = defined('DB_HOST') ? DB_HOST : 'localhost';
+$port = defined('DB_PORT') ? trim((string)DB_PORT) : trim((string)Env::get('DB_PORT', ''));
 $dbname = defined('DB_NAME') ? DB_NAME : 'asencomp_asena_db';
 $user = defined('DB_USER') ? DB_USER : 'asencomp_admin';
 $pass = defined('DB_PASS') ? DB_PASS : 'X3~YN,HY9M:j%jx';
+$portClause = ($port !== '') ? "port={$port};" : '';
 
 $pdoOptions = [
     PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
@@ -74,8 +77,8 @@ $connected = false;
 $lastError = '';
 
 try {
-    // Connect directly to the database with utf8mb4 charset (standard for cPanel & local)
-    $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $user, $pass, $pdoOptions);
+    // Connect directly to the database with utf8mb4 charset (standard for cPanel, cloud hosts & local)
+    $pdo = new PDO("mysql:host=$host;{$portClause}dbname=$dbname;charset=utf8mb4", $user, $pass, $pdoOptions);
     $connected = true;
 } catch(PDOException $e) {
     $lastError = $e->getMessage();
@@ -83,7 +86,7 @@ try {
     $altHost = ($host === 'localhost') ? '127.0.0.1' : (($host === '127.0.0.1') ? 'localhost' : null);
     if ($altHost) {
         try {
-            $pdo = new PDO("mysql:host=$altHost;dbname=$dbname;charset=utf8mb4", $user, $pass, $pdoOptions);
+            $pdo = new PDO("mysql:host=$altHost;{$portClause}dbname=$dbname;charset=utf8mb4", $user, $pass, $pdoOptions);
             $connected = true;
         } catch (PDOException $eAlt) {
             $lastError .= ' | Alt host failed: ' . $eAlt->getMessage();
@@ -107,7 +110,7 @@ if (!$connected) {
 if (!$connected) {
     // If database doesn't exist on local development, try to create it
     try {
-        $pdo = new PDO("mysql:host=$host", $user, $pass, [
+        $pdo = new PDO("mysql:host=$host" . ($port !== '' ? ";port={$port}" : ''), $user, $pass, [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_EMULATE_PREPARES => false
         ]);

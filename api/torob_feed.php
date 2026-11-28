@@ -18,15 +18,17 @@ if (file_exists(__DIR__ . '/../includes/Env.php')) {
 }
 
 $dbHost = defined('DB_HOST') ? DB_HOST : (class_exists('Env') ? Env::get('DB_HOST', '127.0.0.1') : '127.0.0.1');
+$dbPort = defined('DB_PORT') ? trim((string)DB_PORT) : (class_exists('Env') ? trim((string)Env::get('DB_PORT', '')) : '');
 $dbUser = defined('DB_USER') ? DB_USER : (class_exists('Env') ? Env::get('DB_USER', 'root') : 'root');
 $dbPass = defined('DB_PASS') ? DB_PASS : (class_exists('Env') ? Env::get('DB_PASS', '') : '');
 $dbName = defined('DB_NAME') ? DB_NAME : (class_exists('Env') ? Env::get('DB_NAME', 'asena_premium') : 'asena_premium');
+$portClause = ($dbPort !== '') ? "port={$dbPort};" : '';
 
 $pdo = null;
 $tryDbs = array_unique([$dbName, 'asena_premium', 'petshop_db', 'asencomp_asena_db']);
 foreach ($tryDbs as $db) {
     try {
-        $pdo = new PDO("mysql:host={$dbHost};dbname={$db};charset=utf8mb4", $dbUser, $dbPass, [
+        $pdo = new PDO("mysql:host={$dbHost};{$portClause}dbname={$db};charset=utf8mb4", $dbUser, $dbPass, [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_SILENT,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             PDO::ATTR_TIMEOUT => 3

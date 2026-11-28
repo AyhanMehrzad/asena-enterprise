@@ -1601,6 +1601,10 @@
     - **به‌روزرسانی مستندات اعتبارسنجی ([`.agents/accounts_credentials.txt`](file:///opt/lampp/htdocs/asena/asena-enterprise/.agents/accounts_credentials.txt)):**
       - ثبت کامل شماره‌های همراه تست، پسورد مشترک، نام‌ها و تفکیک دسترسی‌های پنل‌های گرومر، پانسیون، فارماکولوژیست بالینی و داروخانه مستقل.
 
+89. **پشتیبانی از متغیرهای محیطی PaaS و پورت سفارشی دیتابیس چابکان ([`includes/Env.php`](file:///opt/lampp/htdocs/asena/asena-enterprise/includes/Env.php), [`includes/db.php`](file:///opt/lampp/htdocs/asena/asena-enterprise/includes/db.php), [`config.php`](file:///opt/lampp/htdocs/asena/asena-enterprise/config.php), [`api/torob_feed.php`](file:///opt/lampp/htdocs/asena/asena-enterprise/api/torob_feed.php)):**
+    - بارگذاری `Env.php` پیش از `config.php` در `includes/db.php` تا تنظیمات `.env` و متغیرهای کانتینر چابکان (`DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `DB_PORT`) توسط پیش‌فرض‌های cPanel بازنویسی نشوند.
+    - پشتیبانی از پارامتر `DB_PORT` (پورت `33479` در چابکان) در رشته‌های اتصال PDO در `includes/db.php` و `api/torob_feed.php` و جلوگیری از بازنویسی متغیرهای کانتینر توسط فایل `.env` لوکال.
+
 ---
 
 ## ۴. پروتکل ثبت تغییرات آینده (Maintenance Rule)

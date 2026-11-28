@@ -29,15 +29,22 @@ if (strpos(__DIR__, '/home/') !== false || (isset($_SERVER['DOCUMENT_ROOT']) && 
     $is_local = false;
 }
 
+if (file_exists(__DIR__ . '/includes/Env.php')) {
+    require_once __DIR__ . '/includes/Env.php';
+    Env::load();
+}
+
 if ($is_local) {
     // Local Development (XAMPP)
     if (!defined('DB_HOST')) define('DB_HOST', 'localhost');
+    if (!defined('DB_PORT')) define('DB_PORT', '');
     if (!defined('DB_NAME')) define('DB_NAME', 'asena_premium');
     if (!defined('DB_USER')) define('DB_USER', 'root');
     if (!defined('DB_PASS')) define('DB_PASS', '');
 } else {
-    // Production Hosting (cPanel)
+    // Production Hosting (cPanel fallback when not provided by .env / container env)
     if (!defined('DB_HOST')) define('DB_HOST', 'localhost');
+    if (!defined('DB_PORT')) define('DB_PORT', '');
     if (!defined('DB_NAME')) define('DB_NAME', 'asencomp_asena_db');
     if (!defined('DB_USER')) define('DB_USER', 'asencomp_admin');
     if (!defined('DB_PASS')) define('DB_PASS', 'X3~YN,HY9M:j%jx');
