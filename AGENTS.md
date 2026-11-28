@@ -63,5 +63,9 @@ This document establishes the foundational architectural rules, coding standards
     - Prioritize mobile thumb-zone sticky CTAs, 48dp touch targets, and responsive dual-mode customizer studio.
     - Implement agency-grade visual depth with bento grids, trust counter strips, and live pulsating duty indicators.
 
+13. **Cloud Host Deployment & Non-Destructive Operations**:
+    - **Never delete or remove existing host files, archives, backups, or directories** without explicit user confirmation.
+    - Preserve PaaS environment precedence (`includes/Env.php` before `config.php`, supporting `DB_DATABASE`/`DB_USERNAME`/`DB_PASSWORD`/`DB_PORT`) and run [`chabokan-host-deploy`](file:///.agents/skills/chabokan-host-deploy/SKILL.md) when deploying or troubleshooting production hosting.
+
 
 

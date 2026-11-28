@@ -1605,6 +1605,10 @@
     - بارگذاری `Env.php` پیش از `config.php` در `includes/db.php` تا تنظیمات `.env` و متغیرهای کانتینر چابکان (`DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `DB_PORT`) توسط پیش‌فرض‌های cPanel بازنویسی نشوند.
     - پشتیبانی از پارامتر `DB_PORT` (پورت `33479` در چابکان) در رشته‌های اتصال PDO در `includes/db.php` و `api/torob_feed.php` و جلوگیری از بازنویسی متغیرهای کانتینر توسط فایل `.env` لوکال.
 
+90. **مستندسازی و تثبیت استاندارد استقرار ایمن هاست ابری (`/learn` — [`AGENTS.md`](file:///opt/lampp/htdocs/asena/asena-enterprise/AGENTS.md), [`.agents/rules/production_security_and_hardening_standards.md`](file:///opt/lampp/htdocs/asena/asena-enterprise/.agents/rules/production_security_and_hardening_standards.md), [`.agents/skills/chabokan-host-deploy/SKILL.md`](file:///opt/lampp/htdocs/asena/asena-enterprise/.agents/skills/chabokan-host-deploy/SKILL.md)):**
+    - افزودن قانون ۱۳ در `AGENTS.md` و بخش ۶ در قوانین سخت‌سازی پروداکشن مبنی بر عدم حذف فایل‌های موجود هاست، حفظ اولویت متغیرهای PaaS/DB_PORT و بررسی آی‌پی خروجی در سرویس‌های زیبال، ملی‌پیامک، زرین‌پال و پستکس.
+    - ایجاد مهارت `chabokan-host-deploy` جهت استقرار و عیب‌یابی تکرارپذیر روی چابکان، پارس‌پک و کلودفلر.
+
 ---
 
 ## ۴. پروتکل ثبت تغییرات آینده (Maintenance Rule)

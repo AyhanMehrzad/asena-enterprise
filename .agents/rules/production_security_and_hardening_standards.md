@@ -27,3 +27,8 @@ This document establishes mandatory production security guidelines, secrets hygi
 - **Universal Session Protection:** Cookie parameters (`session.cookie_httponly = 1`, `session.cookie_samesite = 'Lax'`) must be initialized before any `session_start()`.
 - **Session Regeneration:** Whenever user privilege changes or password updates occur, immediately invoke `session_regenerate_id(true)` to prevent session fixation.
 - **User Enumeration Prevention:** Authentication and password recovery endpoints must standardize response messages so attackers cannot enumerate valid user phone numbers.
+
+## 6. PaaS Environment Precedence & Outbound IP Whitelisting
+- **Container Env & Port Support:** `includes/Env.php` must load before `config.php`, honor `DB_PORT` and PaaS aliases (`DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`), and never let localhost `.env` placeholders overwrite active container DB credentials.
+- **Post-Migration IP Audit:** After any host or IP change, determine the container's real outbound IP (`curl -s https://api.ipify.org`) and verify/whitelist it across all IP-restricted gateways (**MelliPayamak**, **Zibal** to prevent Error `115`, **ZarinPal**, and **Postex**).
+- **Non-Destructive Troubleshooting:** Never remove or delete existing archives, backups, or files on production hosts during troubleshooting without explicit authorization.
